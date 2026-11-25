@@ -11,7 +11,7 @@ pub fn biggest_store(mall: &Mall) -> (String, Store) {
         .unwrap()
 }
 
-pub fn highest_paid_employee(mall: &Mall) -> Vec<(String, Employee)> {
+pub fn highest_paid_employee(mall: &Mall) -> Vec<(&String, Employee)> {
     let all: Vec<(&String, &Employee)> = mall
         .floors
         .values()
@@ -28,7 +28,7 @@ pub fn highest_paid_employee(mall: &Mall) -> Vec<(String, Employee)> {
 
     all.into_iter()
         .filter(|(_, employee)| employee.salary == highest)
-        .map(|(name, employee)| (name.clone(), *employee))
+        .map(|(name, employee)| (name, *employee))
         .collect()
 }
 
