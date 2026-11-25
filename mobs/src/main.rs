@@ -1,6 +1,6 @@
 
 use mobs::Mob;
-use mobs::mobs::boss::Boss;
+use mobs::boss::Boss;
 use std::collections::{HashMap, HashSet};
 
 fn main() {
