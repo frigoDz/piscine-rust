@@ -21,9 +21,9 @@ impl GameSession {
     }
 
     pub fn read_winner(&self) -> Option<&(String, u32)> {
-        if self.p1.1 >= self.wins_needed() {
+        if self.p1.1 > self.p2.1 {
             Some(&self.p1)
-        } else if self.p2.1 >= self.wins_needed() {
+        } else if self.p2.1 > self.p1.1 {
             Some(&self.p2)
         } else {
             None
@@ -31,7 +31,7 @@ impl GameSession {
     }
 
     pub fn update_score(&mut self, user_name: &str) {
-        if self.read_winner().is_some() {
+        if self.p1.1 >= self.wins_needed() || self.p2.1 >= self.wins_needed() {
             return;
         }
 
