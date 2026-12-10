@@ -1,5 +1,10 @@
 pub fn get_products(arr: Vec<usize>) -> Vec<usize> {
     let n = arr.len();
+
+    if n <= 1 {
+        return Vec::new();
+    }
+
     let mut result = vec![1; n];
 
     let mut left = 1;
